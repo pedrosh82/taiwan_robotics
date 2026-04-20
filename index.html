@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taiwan & The Robotics Revolution — 2026 Report</title>
+<meta name="description" content="How Taiwan — home to TSMC, Foxconn, and now NVIDIA's first overseas HQ — is positioning itself as the contract manufacturer of the physical AI era.">
+<meta property="og:title" content="Taiwan & The Robotics Revolution — 2026">
+<meta property="og:description" content="NVIDIA just signed a US$388M deal for its first overseas HQ in Taipei. Here's why Taiwan is the centre of gravity for physical AI.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f1eb;
+    --paper2: #ede9e1;
+    --blue: #1a4fd6;
+    --blue-light: #dce6ff;
+    --teal: #0d8a5e;
+    --teal-light: #d4f0e4;
+    --amber: #c47a0a;
+    --amber-light: #fdf0d0;
+    --coral: #c73d1e;
+    --coral-light: #fce8e3;
+    --nvgreen: #76b900;
+    --nvgreen-light: #e8f5d0;
+    --muted: #6b6560;
+    --border: rgba(14,14,14,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(245,241,235,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 99px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 48px 80px 48px;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--coral);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--blue);
+  }
+  .hero-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .hero-cta:hover { background: var(--blue); }
+  .hero-cta svg { width: 14px; height: 14px; }
+
+  .hero-right {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'TAIWAN';
+    position: absolute;
+    top: 60px; right: -20px;
+    font-family: var(--serif);
+    font-size: 160px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .hero-grid-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat {
+    padding: 32px 28px;
+    background: var(--ink);
+    opacity: 0;
+    animation: fadeUp .6s ease forwards;
+  }
+  .hero-stat:nth-child(1){animation-delay:.1s}
+  .hero-stat:nth-child(2){animation-delay:.2s}
+  .hero-stat:nth-child(3){animation-delay:.3s}
+  .hero-stat:nth-child(4){animation-delay:.4s}
+  .hero-stat-val {
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 1;
+    color: var(--paper);
+    margin-bottom: 10px;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .hero-stat-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--muted);
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .section-intro {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 720px;
+    margin-bottom: 60px;
+  }
+
+  /* TSMC PROJECT GRID */
+  .tsmc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .tsmc-card {
+    background: var(--paper);
+    padding: 40px 32px;
+    position: relative;
+  }
+  .tsmc-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .tag-blue  { background: var(--blue-light);  color: var(--blue); }
+  .tag-teal  { background: var(--teal-light);  color: var(--teal); }
+  .tag-amber { background: var(--amber-light); color: var(--amber);}
+  .tag-coral { background: var(--coral-light); color: var(--coral);}
+  .tag-nv    { background: var(--nvgreen-light); color: #5a8f00; }
+  .tsmc-card h3 {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .tsmc-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* NVIDIA CONSTELLATION — custom styled block */
+  .nv-block {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a2a0a 100%);
+    color: var(--paper);
+    padding: 80px 48px;
+    margin: 60px -48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .nv-block::before {
+    content: 'NVIDIA CONSTELLATION';
+    position: absolute;
+    top: 30px; right: -40px;
+    font-family: var(--serif);
+    font-size: 130px;
+    color: rgba(118,185,0,0.05);
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .nv-block-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .nv-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: var(--nvgreen);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .nv-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .nv-title em { color: var(--nvgreen); font-style: italic; }
+  .nv-intro {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    max-width: 780px;
+    margin-bottom: 48px;
+  }
+  .nv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 48px;
+  }
+  .nv-stat {
+    background: #0a0a0a;
+    padding: 28px 24px;
+  }
+  .nv-stat-val {
+    font-family: var(--serif);
+    font-size: 36px;
+    line-height: 1;
+    color: var(--nvgreen);
+    margin-bottom: 10px;
+  }
+  .nv-stat-label { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .nv-twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .nv-col h4 {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--nvgreen);
+    margin-bottom: 16px;
+  }
+  .nv-col p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .nv-col strong { color: #fff; font-weight: 500; }
+  .nv-col a { color: var(--nvgreen); text-decoration: none; border-bottom: 1px dotted rgba(118,185,0,0.5); }
+  .nv-col a:hover { border-bottom-color: var(--nvgreen); }
+  .nv-col ul { list-style: none; margin-top: 8px; }
+  .nv-col ul li {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    padding: 6px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .nv-col ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--nvgreen);
+  }
+
+  /* PLAYERS TABLE */
+  .players-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+  }
+  .players-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .players-table td {
+    padding: 22px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .players-table tr:hover td { background: var(--paper2); }
+  .player-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .player-parent {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .dot-blue, .dot-teal {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 10px;
+    vertical-align: middle;
+    margin-bottom: 2px;
+  }
+  .dot-blue { background: var(--blue); }
+  .dot-teal { background: var(--teal); }
+
+  /* CHART SECTION */
+  .chart-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 48px;
+  }
+  .chart-section .section-title { color: #fff; }
+  .chart-section .section-intro { color: rgba(255,255,255,0.65); }
+  .chart-section .section-label { color: rgba(255,255,255,0.5); }
+  .chart-section .section-label::before { background: rgba(255,255,255,0.35); }
+  .charts-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  .chart-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 28px;
+  }
+  .chart-box-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+  }
+  .chart-wrap { position: relative; width: 100%; height: 300px; }
+
+  /* GLOBAL PLAYERS */
+  .global-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .global-card {
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    position: relative;
+  }
+  .global-card-region {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .global-card h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .global-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .global-card-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  /* VC TABLE */
+  .vc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  .vc-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .vc-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .vc-table tr:hover td { background: var(--paper2); }
+  .vc-amount {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 60px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 10px; bottom: 10px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue), var(--teal));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp .5s ease forwards;
+  }
+  .tl-item:nth-child(1){animation-delay:.05s}
+  .tl-item:nth-child(2){animation-delay:.15s}
+  .tl-item:nth-child(3){animation-delay:.25s}
+  .tl-item:nth-child(4){animation-delay:.35s}
+  .tl-item:nth-child(5){animation-delay:.45s}
+  .tl-item:nth-child(6){animation-delay:.55s}
+  .tl-dot {
+    position: absolute;
+    left: -37px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 1px var(--blue);
+  }
+  .tl-item:last-child .tl-dot { background: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--blue);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .tl-item:last-child .tl-year { color: var(--teal); }
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .tl-text { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 640px; }
+
+  /* INVESTOR SECTION */
+  .investor-section {
+    background: var(--paper2);
+    padding: 80px 48px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .investor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .investor-card {
+    background: var(--paper2);
+    padding: 40px 32px;
+  }
+  .investor-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+  }
+  .icon-teal  { background: var(--teal-light); }
+  .icon-coral { background: var(--coral-light);}
+  .icon-blue  { background: var(--blue-light); }
+  .investor-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .investor-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* SOURCES SECTION */
+  .sources-section { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 32px;
+    margin-top: 32px;
+  }
+  .source-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .source-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+    width: 28px;
+  }
+  .source-item a {
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.5;
+    border-bottom: 1px dotted var(--muted);
+  }
+  .source-item a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+  .source-pub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.35);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-family: var(--mono);
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  footer span { color: rgba(255,255,255,0.6); }
+  .footer-share {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .footer-share a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: all .2s;
+  }
+  .footer-share a:hover {
+    color: #fff;
+    border-color: var(--nvgreen);
+    background: rgba(118,185,0,0.1);
+  }
+
+  /* MARKET SHARE MINI BARS */
+  .share-bars { margin-top: 16px; }
+  .share-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .share-name { width: 80px; color: rgba(255,255,255,0.7); flex-shrink: 0; font-size: 11px; }
+  .share-bar-bg { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .share-bar { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .share-pct { width: 32px; text-align: right; color: rgba(255,255,255,0.5); font-family: var(--mono); font-size: 10px; }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MARKET SIGNAL — TWSE 7th */
+  .market-signal {
+    background: var(--paper2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 48px;
+  }
+  .market-signal-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .market-signal-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .market-signal-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--amber);
+  }
+  .market-signal h3 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 3.2vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -.015em;
+    margin-bottom: 18px;
+  }
+  .market-signal h3 em { color: var(--amber); font-style: italic; }
+  .market-signal p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 14px;
+  }
+  .market-signal p a {
+    color: var(--ink);
+    border-bottom: 1px dotted var(--muted);
+    text-decoration: none;
+  }
+  .market-signal p a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .rank-list {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+  }
+  .rank-list-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rank-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(14,14,14,0.06);
+    font-size: 14px;
+  }
+  .rank-row:last-child { border-bottom: none; }
+  .rank-row.highlight {
+    background: var(--amber-light);
+    margin: 6px -16px;
+    padding: 12px 16px;
+    border-bottom: none;
+    border-radius: 2px;
+  }
+  .rank-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .rank-row.highlight .rank-num { color: var(--amber); }
+  .rank-country { color: var(--ink); }
+  .rank-row.highlight .rank-country { font-weight: 500; }
+  .rank-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .rank-row.highlight .rank-val { color: var(--amber); font-weight: 700; }
+  .rank-caption {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: .05em;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* LINKS inside table text */
+  .vc-table a, .players-table a, .tsmc-card a, .tl-text a, .investor-card a, .global-card a {
+    color: var(--ink);
+    border-bottom: 1px dotted var(--muted);
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .vc-table a:hover, .players-table a:hover, .tsmc-card a:hover, .tl-text a:hover, .investor-card a:hover, .global-card a:hover {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; }
+    .tsmc-grid, .global-grid, .charts-row, .investor-grid, .nv-grid, .nv-twocol, .sources-grid, .market-signal-inner { grid-template-columns: 1fr; }
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    section, .chart-section, .investor-section, .nv-block, .sources-section, .market-signal { padding: 60px 20px; }
+    .nv-block { margin: 60px -20px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Deep Dive / 2026</div>
+  <ul class="nav-links">
+    <li><a href="#nvidia">NVIDIA</a></li>
+    <li><a href="#tsmc">The Project</a></li>
+    <li><a href="#players">Players</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#vc">VC</a></li>
+    <li><a href="#investor">For Investors</a></li>
+  </ul>
+  <div class="nav-tag">April 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Deep Dive Report · Updated April 2026</div>
+    <h1 class="hero-title">Taiwan &<br>The <em>Robotics</em><br>Revolution</h1>
+    <p class="hero-desc">NVIDIA just signed a US$388M deal for its first overseas headquarters — in Taipei. Meanwhile Taiwan is betting US$330M to replicate the TSMC playbook for physical AI. Here's what's actually happening on the ground.</p>
+    <a href="#nvidia" class="hero-cta">
+      Read the report
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M7 1l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">$388M</div>
+        <div class="hero-stat-label">NVIDIA royalty deal for Taipei HQ</div>
+        <div class="hero-stat-sub">Construction starts June 2026</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">$8.3B</div>
+        <div class="hero-stat-label">Humanoid robot market 2026</div>
+        <div class="hero-stat-sub">↑ from $5.4B in 2025 · CAGR 53%</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">$330M</div>
+        <div class="hero-stat-label">Taiwan National Development Fund</div>
+        <div class="hero-stat-sub">For "TSMC-of-robots" venture</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">#7</div>
+        <div class="hero-stat-label">TWSE now 7th-largest equity market globally</div>
+        <div class="hero-stat-sub">$4.14T · overtook UK, Apr 16, 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NVIDIA CONSTELLATION — NEW SECTION -->
+<section id="nvidia" style="padding-bottom:0;">
+  <div class="section-label">The headline story</div>
+  <h2 class="section-title">NVIDIA Comes Home to Taipei</h2>
+  <p class="section-intro">On Feb 11, 2026 the Taipei City Government signed an NT$12.2 billion (US$388M) land deal with NVIDIA for its first overseas headquarters — "NVIDIA Constellation" — on a 3.89-hectare plot in Beitou-Shilin Technology Park. Construction breaks ground in June 2026. Jensen Huang's bet on Taiwan is now physical, funded, and permitted.</p>
+</section>
+
+<div class="nv-block">
+  <div class="nv-block-inner">
+    <div class="nv-eyebrow">NVIDIA Constellation · Beitou-Shilin, Taipei</div>
+    <h3 class="nv-title">"Taipei is <em>NVIDIA's home</em>" — Mayor Chiang Wan-an</h3>
+    <p class="nv-intro">NVIDIA chose Taipei over Taoyuan, New Taipei, Hsinchu and Kaohsiung for a reason: roughly 2,000 NVIDIA engineers are already based in Greater Taipei, and the island houses every key partner in the stack — TSMC on foundry, Foxconn on assembly, Quanta/Wiwynn/Gigabyte on servers. Constellation makes that co-location permanent.</p>
+
+    <div class="nv-grid">
+      <div class="nv-stat">
+        <div class="nv-stat-val">US$388M</div>
+        <div class="nv-stat-label">50-year land-use royalty (NT$12.2B), signed Feb 11, 2026</div>
+      </div>
+      <div class="nv-stat">
+        <div class="nv-stat-val">NT$40B+</div>
+        <div class="nv-stat-label">Additional construction investment (~US$1.27B)</div>
+      </div>
+      <div class="nv-stat">
+        <div class="nv-stat-val">10,000+</div>
+        <div class="nv-stat-label">Jobs expected once the campus is operational</div>
+      </div>
+      <div class="nv-stat">
+        <div class="nv-stat-val">3.89 ha</div>
+        <div class="nv-stat-label">Plots T17 &amp; T18, Beitou-Shilin Technology Park</div>
+      </div>
+    </div>
+
+    <div class="nv-twocol">
+      <div class="nv-col">
+        <h4>The Robotics Angle — Why Constellation Matters</h4>
+        <p>Constellation is not just a real-estate story. It's the physical anchor for NVIDIA's <strong>physical AI</strong> thesis — the company's flagship pitch at GTC 2026 and CES 2026. Jensen's line, repeated across both keynotes: <em>"The ChatGPT moment for robotics is here."</em></p>
+        <p>The new campus complements NVIDIA's existing R&amp;D centre in Nangang, and sits within walking distance of TSMC, Foxconn's Taipei operations, and the government's AI industrial park in southern Taiwan. For robotics, the co-location advantage is enormous: training simulation (Omniverse), foundation models (Isaac GR00T, Cosmos), compute (Jetson Thor, Blackwell) and the hardware that runs it all can all be iterated within a one-hour drive.</p>
+        <p><strong>The trillion-dollar dinner.</strong> In January 2026 Jensen hosted Taiwan's top suppliers — TSMC, Foxconn, Quanta, Wistron, Delta, MediaTek — at a now-legendary dinner in Taipei. Collective market cap at the table: roughly US$2 trillion.</p>
+      </div>
+      <div class="nv-col">
+        <h4>NVIDIA's Physical AI Stack — Where Taiwan Plugs In</h4>
+        <ul>
+          <li><strong>Isaac GR00T N1.7 &amp; N2</strong> — foundation models for humanoids. GR00T N2 previewed at GTC 2026 and ranks #1 on MolmoSpaces and RoboArena.</li>
+          <li><strong>Cosmos 3</strong> — first world foundation model unifying synthetic world generation, vision reasoning and action simulation.</li>
+          <li><strong>Jetson Thor</strong> — robotic compute platform. Techman Robot's TM Xplore I runs on it; so do Boston Dynamics, Figure and Agility robots.</li>
+          <li><strong>Isaac Lab 3.0</strong> — robot training on DGX-class infra, now built on the new Newton physics engine 1.0.</li>
+          <li><strong>Foxconn AI Factory (Kaohsiung)</strong> — 10,000 Blackwell Ultra GPUs, co-built by NVIDIA, TSMC and Foxconn under the <em>Big Innovation Company</em> subsidiary.</li>
+        </ul>
+        <p style="margin-top:16px;">Jensen's GTC 2026 line: <em>"Every industrial company will become a robotics company."</em> The entire Taiwan ecosystem — already NVIDIA's manufacturing base — now becomes the proving ground for that thesis. <a href="https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world" target="_blank" rel="noopener">Read the GTC 2026 announcement →</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET SIGNAL — TWSE 7th -->
+<div class="market-signal">
+  <div class="market-signal-inner">
+    <div>
+      <div class="market-signal-eyebrow">Market signal · April 2026</div>
+      <h3>Taiwan just became the world's <em>7th-largest</em> equity market</h3>
+      <p>On April 16, 2026, the Taiwan Stock Exchange overtook the London Stock Exchange to become the <strong>7th-largest stock market in the world</strong> by total market capitalisation — US$4.14 trillion vs the UK's US$4.09 trillion. The TAIEX broke 30,000 points in January and has set record highs throughout 2026, driven almost entirely by AI-linked hardware: TSMC alone accounts for over 40% of total market value and is worth roughly US$1.57 trillion on its own.</p>
+      <p>Why this matters for the robotics thesis: the same capital depth that funds TSMC, Foxconn, Quanta and MediaTek is now available to the next layer — HIWIN, Techman, Delta, and the coming wave of humanoid and cobot startups. When AppWorks Principal Sophie Chiu notes in the 2026 Taiwan Startup Ecosystem report that the TWSE has a turnover rate of 135.4% — higher than Hong Kong, Singapore, NASDAQ and Japan — that liquidity is exactly what enables earlier IPO exits for component specialists that would struggle to find acquirers elsewhere in Asia.</p>
+      <p style="font-size:13px;margin-top:16px;">Sources: <a href="https://www.taiwannews.com.tw/news/6341862" target="_blank" rel="noopener">Taiwan News, Apr 16, 2026</a> · <a href="https://www.taipeitimes.com/News/biz/archives/2026/01/09/2003850286" target="_blank" rel="noopener">Taipei Times, Jan 9, 2026</a> · <a href="https://www.twse.com.tw/market_insights/en/detail/8a8216d69bde495d019c033cfb3400a7" target="_blank" rel="noopener">TWSE official release</a></p>
+    </div>
+
+    <div class="rank-list">
+      <div class="rank-list-title">Global equity markets by total market cap</div>
+      <div class="rank-row"><span class="rank-num">01</span><span class="rank-country">United States (NYSE + NASDAQ)</span><span class="rank-val">—</span></div>
+      <div class="rank-row"><span class="rank-num">02</span><span class="rank-country">China (Shanghai + Shenzhen)</span><span class="rank-val">—</span></div>
+      <div class="rank-row"><span class="rank-num">03</span><span class="rank-country">Japan</span><span class="rank-val">—</span></div>
+      <div class="rank-row"><span class="rank-num">04</span><span class="rank-country">Hong Kong</span><span class="rank-val">—</span></div>
+      <div class="rank-row"><span class="rank-num">05</span><span class="rank-country">India</span><span class="rank-val">—</span></div>
+      <div class="rank-row"><span class="rank-num">06</span><span class="rank-country">Canada</span><span class="rank-val">—</span></div>
+      <div class="rank-row highlight"><span class="rank-num">07</span><span class="rank-country">🇹🇼 Taiwan (TWSE)</span><span class="rank-val">$4.14T</span></div>
+      <div class="rank-row"><span class="rank-num">08</span><span class="rank-country">United Kingdom (LSE)</span><span class="rank-val">$4.09T</span></div>
+      <div class="rank-row"><span class="rank-num">09</span><span class="rank-country">France</span><span class="rank-val">—</span></div>
+      <div class="rank-caption">As of Apr 16, 2026 · Bloomberg / TWSE · Rankings above Taiwan per TWSE &amp; TAIEX data</div>
+    </div>
+  </div>
+</div>
+
+<!-- TSMC PROJECT -->
+<section id="tsmc">
+  <div class="section-label">The project</div>
+  <h2 class="section-title">The TSMC of Robots</h2>
+  <p class="section-intro">Taiwan's National Science and Technology Council wants to do in robotics what it did in semiconductors — build a contract manufacturer so dominant that the whole world relies on it.</p>
+
+  <div class="tsmc-grid reveal">
+    <div class="tsmc-card">
+      <span class="tsmc-tag tag-blue">The project</span>
+      <h3>Contract robotics startup, first draws in 2026</h3>
+      <p>Announced by NSTC Minister Wu Cheng-wen in May 2025, Taiwan plans to launch a contract robotics company modelled on the 1987 founding of TSMC. The government invests up to 30% of capital (~US$330M / NT$10B) via the National Development Fund — and then stays out of the way.</p>
+    </div>
+    <div class="tsmc-card">
+      <span class="tsmc-tag tag-teal">The thesis</span>
+      <h3>Foundry model applied to robots</h3>
+      <p>Like TSMC, which produces chips without competing with its clients, the new entity will manufacture robots for others without launching its own brand. This removes clients' fears of being undercut — exactly what made TSMC trusted globally by Apple, NVIDIA, AMD and Qualcomm.</p>
+    </div>
+    <div class="tsmc-card">
+      <span class="tsmc-tag tag-amber">The context</span>
+      <h3>Supply chain already exists</h3>
+      <p>Taiwan already produces the controllers, sensors, actuators, servo motors and machine-vision systems that go into robots. The historic gap was the absence of an integrated, AI-native robotics platform. This project aims to fill it — exactly when NVIDIA's Isaac / GR00T stack makes that far cheaper to build.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:40px;border:1px solid var(--border);padding:40px;" class="reveal">
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">The 1987 playbook</div>
+      <div style="font-family:var(--serif);font-size:48px;line-height:1;margin-bottom:8px;">$70M</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:24px;">Initial government investment in TSMC, 1987 (48.3% stake, Philips funded the rest). TSMC today: among the world's most valuable semiconductor companies.</div>
+      <div style="width:40px;height:1px;background:var(--border);margin-bottom:24px;"></div>
+      <div style="font-family:var(--serif);font-size:48px;line-height:1;margin-bottom:8px;">$330M</div>
+      <div style="font-size:13px;color:var(--muted);">Government allocation for the robotics venture. ~4.7× larger starting capital, plus 39 years of institutional know-how in scaling hardware globally.</div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Target output growth</div>
+      <div style="font-family:var(--serif);font-size:18px;margin-bottom:20px;">From NT$4B → NT$50B in 5 years</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;">The goal is to raise professional service-robot output 12.5× in five years — mirroring the scale curves Taiwan executed in semiconductors. Priority verticals are intelligent service robots, collaborative robots (cobots) and humanoid systems, with applications in:</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <span style="font-size:12px;background:var(--teal-light);color:var(--teal);padding:4px 12px;border-radius:99px;font-family:var(--mono);">Smart healthcare</span>
+        <span style="font-size:12px;background:var(--blue-light);color:var(--blue);padding:4px 12px;border-radius:99px;font-family:var(--mono);">Logistics</span>
+        <span style="font-size:12px;background:var(--amber-light);color:var(--amber);padding:4px 12px;border-radius:99px;font-family:var(--mono);">Hospitality</span>
+        <span style="font-size:12px;background:var(--coral-light);color:var(--coral);padding:4px 12px;border-radius:99px;font-family:var(--mono);">Smart manufacturing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section id="players">
+  <div class="section-label">Taiwan ecosystem</div>
+  <h2 class="section-title">The Players</h2>
+  <p class="section-intro">Taiwan's robotics ecosystem is deeper than most realise — anchored by contract manufacturers who already build for Apple, Tesla and NVIDIA, and now pivoting hard into intelligent robotics.</p>
+
+  <table class="players-table reveal">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Focus</th>
+        <th>Key development</th>
+        <th>Clients / Partners</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="dot-blue"></span>
+          <div style="display:inline-block">
+            <div class="player-name">Techman Robot</div>
+            <div class="player-parent">Subsidiary of Quanta Computer</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-blue">Cobots & humanoid</span></td>
+        <td>Unveiled <strong>TM Xplore I</strong> at NVIDIA GTC 2026 — wheeled humanoid with dexterous manipulation built on its "See, Think, Act" system. Runs on NVIDIA Jetson Thor; trained with Isaac Sim, FoundationStereo and GR00T. Scale production planned H2 2026. #2 globally in collaborative robots.</td>
+        <td style="font-size:13px;color:var(--muted);">Apple, Meta, Tesla (via Quanta), Siemens, Omron, NVIDIA</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-blue"></span>
+          <div style="display:inline-block">
+            <div class="player-name">HIWIN Technologies</div>
+            <div class="player-parent">Listed — TWSE: 2049</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-amber">Components</span></td>
+        <td>Ball screws, planetary roller screws (launching 2026), joint modules, dexterous hands. In the supply chain for leading US humanoid OEMs. Robotics division targeting 10%+ of revenue in 2026.</td>
+        <td style="font-size:13px;color:var(--muted);">US humanoid OEMs, Dexterity (partnership), semiconductor equipment makers</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-blue"></span>
+          <div style="display:inline-block">
+            <div class="player-name">Foxconn</div>
+            <div class="player-parent">Hon Hai Precision Industry — TWSE: 2317</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-teal">Industrial humanoid</span></td>
+        <td>Developing industrial humanoid with NVIDIA; deploying at its Houston AI server plant. Co-developed <strong>Nurabot</strong> healthcare robot with Kawasaki and NVIDIA, in clinical testing at Taichung Veterans General Hospital since April 2025. Building 10,000-GPU Blackwell Ultra AI factory in Kaohsiung via Big Innovation Company.</td>
+        <td style="font-size:13px;color:var(--muted);">NVIDIA, Kawasaki, UBTECH, Apple, TSMC</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-teal"></span>
+          <div style="display:inline-block">
+            <div class="player-name">Delta Electronics</div>
+            <div class="player-parent">Listed — TWSE: 2308</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-amber">Power & control</span></td>
+        <td>Industrial automation and smart manufacturing robotics. Strong in power management and control systems — critical for energy-efficient robots. Part of NVIDIA's Omniverse digital-twin showcase at Computex 2025.</td>
+        <td style="font-size:13px;color:var(--muted);">Industrial OEMs globally, NVIDIA (Omniverse partner)</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-teal"></span>
+          <div style="display:inline-block">
+            <div class="player-name">Solomon Technology</div>
+            <div class="player-parent">Private</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-blue">AI vision & software</span></td>
+        <td>Deploys vision-guided robots in unstructured factory environments. Simulation platform for humanoid robots inside NVIDIA-powered digital twins. Focus on bin picking, AI inspection and robot guidance.</td>
+        <td style="font-size:13px;color:var(--muted);">NVIDIA ecosystem, smart factories</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-teal"></span>
+          <div style="display:inline-block">
+            <div class="player-name">MetAI</div>
+            <div class="player-parent">NVIDIA Inception startup (founded 2023)</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-nv">Digital twin · physical AI</span></td>
+        <td>Built on NVIDIA Omniverse. Its <strong>MetGen</strong> engine (beta at CES 2026) transforms factory blueprints into simulation-ready digital twins for physical AI training. Raised US$4M seed backed by NVIDIA and Kenmec.</td>
+        <td style="font-size:13px;color:var(--muted);">NVIDIA, Kenmec, global semi fabs</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="dot-teal"></span>
+          <div style="display:inline-block">
+            <div class="player-name">FARobot</div>
+            <div class="player-parent">Foxconn + ADLINK backed</div>
+          </div>
+        </td>
+        <td><span class="tsmc-tag tag-teal">AMR / logistics</span></td>
+        <td>Autonomous Mobile Robots for smart factories. Integrated at Foxconn and ADLINK facilities. Deployed in semiconductor packaging lines in Malaysia.</td>
+        <td style="font-size:13px;color:var(--muted);">Foxconn, ADLINK, US semiconductor firms</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CHARTS -->
+<div class="chart-section" id="market">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">Market data</div>
+    <h2 class="section-title" style="color:#fff;margin-bottom:12px;">The Numbers</h2>
+    <p class="section-intro">Humanoid robotics is now one of the most capital-concentrated secular trends of the decade. The 2026 forecasts have been revised up twice in 12 months.</p>
+
+    <div class="charts-row">
+      <div class="chart-box">
+        <div class="chart-box-title">Humanoid market size ($B) — Fortune Business Insights, Jan 2026</div>
+        <div class="chart-wrap">
+          <canvas id="mktChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-box-title">Humanoid market share by manufacturer — 2025 installations</div>
+        <div class="share-bars" id="shareBars">
+          <div class="share-row">
+            <div class="share-name">AgiBot</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#378ADD" data-w="31"></div></div>
+            <div class="share-pct">31%</div>
+          </div>
+          <div class="share-row">
+            <div class="share-name">Unitree</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#1D9E75" data-w="27"></div></div>
+            <div class="share-pct">27%</div>
+          </div>
+          <div class="share-row">
+            <div class="share-name">UBTECH</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#BA7517" data-w="5"></div></div>
+            <div class="share-pct">5%</div>
+          </div>
+          <div class="share-row">
+            <div class="share-name">Leju</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#7F77DD" data-w="5"></div></div>
+            <div class="share-pct">5%</div>
+          </div>
+          <div class="share-row">
+            <div class="share-name">Tesla</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#D85A30" data-w="5"></div></div>
+            <div class="share-pct">5%</div>
+          </div>
+          <div class="share-row">
+            <div class="share-name">Others</div>
+            <div class="share-bar-bg"><div class="share-bar" style="width:0%;background:#5F5E5A" data-w="27"></div></div>
+            <div class="share-pct">27%</div>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <div class="chart-box-title" style="margin-bottom:16px;">Humanoid price evolution (USD)</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+            <div style="text-align:center">
+              <div style="font-family:var(--serif);font-size:24px;color:#fff;">$30K–150K</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.35);font-family:var(--mono);margin-top:4px;">MFG COST BAND 2026</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--serif);font-size:24px;color:#1D9E75;">$20–30K</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.35);font-family:var(--mono);margin-top:4px;">TESLA OPTIMUS TARGET</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-family:var(--serif);font-size:24px;color:#76b900;">$13.5K</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.35);font-family:var(--mono);margin-top:4px;">UNITREE G1 (STREET)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL PLAYERS -->
+<section>
+  <div class="section-label">Global landscape</div>
+  <h2 class="section-title">Who's Racing</h2>
+  <p class="section-intro">The robotics race is triangular — USA, China, and Taiwan — each with a different competitive advantage and a different capital strategy. All three now build on NVIDIA's physical-AI stack.</p>
+
+  <div class="global-grid reveal">
+    <div class="global-card">
+      <div class="global-card-region" style="color:var(--coral)">United States</div>
+      <h3>Tesla, Figure AI, Boston Dynamics</h3>
+      <p>Tesla targeting 50–100k Optimus units in 2026 at a US$20–30K price point. Figure AI raised US$1B in 2025 — the first billion-dollar round in robotics history — with OpenAI, Microsoft and NVIDIA backing. Apptronik closed US$520M in Feb 2026 (Google + Mercedes-Benz lead); Apollo already in pilot at Mercedes plants. Physical Intelligence raised US$400M for robot foundation models.</p>
+      <div class="global-card-accent" style="background:var(--coral)"></div>
+    </div>
+    <div class="global-card">
+      <div class="global-card-region" style="color:var(--blue)">China</div>
+      <h3>AgiBot, Unitree, UBTECH</h3>
+      <p>610 VC deals totalling ~US$7B in the first 9 months of 2025 — up 250% YoY. AgiBot leads global humanoid installations at 31% share, with 5,100+ units delivered. Unitree G1 at US$13,500 sets the street price floor. UBTECH secured a US$1B strategic financing facility; partnering with BYD, Geely, FAW-VW and Foxconn. State-directed capital is moving faster than Western VC.</p>
+      <div class="global-card-accent" style="background:var(--blue)"></div>
+    </div>
+    <div class="global-card">
+      <div class="global-card-region" style="color:#7F77DD">Europe & Japan</div>
+      <h3>NEURA, ABB, KUKA, Yaskawa</h3>
+      <p>NEURA Robotics raised €120M Series B for cognitive robots and is an Isaac GR00T launch partner. ABB, KUKA, FANUC and Yaskawa dominate traditional industrial robotics and all joined NVIDIA's GTC 2026 physical-AI ecosystem. Mobileye reportedly acquired Mentee Robotics for ~US$900M — signalling convergence of autonomous-driving and humanoid stacks.</p>
+      <div class="global-card-accent" style="background:#7F77DD"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VC SECTION -->
+<section id="vc" style="padding-top:0">
+  <div class="section-label">Capital flows</div>
+  <h2 class="section-title">Where the Money Goes</h2>
+  <p class="section-intro">Robotics VC is concentrating rapidly — fewer deals, larger checks, and a clear preference for AI-native platforms with commercial deployments.</p>
+
+  <table class="vc-table reveal">
+    <thead>
+      <tr>
+        <th>Round / Entity</th>
+        <th>Amount</th>
+        <th>Geography</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:500;">NVIDIA Constellation HQ (Feb 2026)</td>
+        <td><span class="vc-amount">$388M</span></td>
+        <td><span class="tsmc-tag tag-nv">Taiwan</span></td>
+        <td style="font-size:13px;color:var(--muted);">NT$12.2B royalty for 50-year land rights in Beitou-Shilin. NT$40B+ construction on top. First NVIDIA HQ outside the US. 10,000 jobs expected.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Figure AI (2025)</td>
+        <td><span class="vc-amount">$1B</span></td>
+        <td><span class="tsmc-tag tag-coral">USA</span></td>
+        <td style="font-size:13px;color:var(--muted);">First billion-dollar round in robotics history. Backed by OpenAI, Microsoft, NVIDIA, Jeff Bezos, Intel. Valuation reportedly approaching US$39.5B.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Apptronik (Feb 2026)</td>
+        <td><span class="vc-amount">$520M</span></td>
+        <td><span class="tsmc-tag tag-coral">USA</span></td>
+        <td style="font-size:13px;color:var(--muted);">Google + Mercedes-Benz lead. Valuation ~US$5B. Apollo robot already in pilot deployment at Mercedes manufacturing facilities.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Physical Intelligence</td>
+        <td><span class="vc-amount">$400M</span></td>
+        <td><span class="tsmc-tag tag-coral">USA</span></td>
+        <td style="font-size:13px;color:var(--muted);">Foundation models for robotics — a "robotic brain" usable across hardware platforms. Valuation US$2B. Backed by Bezos, Google, OpenAI.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Mobileye → Mentee Robotics</td>
+        <td><span class="vc-amount">~$900M</span></td>
+        <td><span class="tsmc-tag" style="background:#EEEDFE;color:#3C3489;">M&A</span></td>
+        <td style="font-size:13px;color:var(--muted);">Strategic acquisition signalling convergence of autonomous driving and humanoid robotics. Shared perception and decision-making stack.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">China sector aggregate</td>
+        <td><span class="vc-amount">$7B</span></td>
+        <td><span class="tsmc-tag tag-blue">China</span></td>
+        <td style="font-size:13px;color:var(--muted);">610 deals in 9 months of 2025. +250% YoY. UBTECH alone secured a US$1B strategic financing facility. State-directed capital moving faster than Western VC.</td>
+      </tr>
+      <tr>
+        <td style="font-weight:500;">Taiwan government (NDF)</td>
+        <td><span class="vc-amount">$330M+</span></td>
+        <td><span class="tsmc-tag tag-teal">Taiwan</span></td>
+        <td style="font-size:13px;color:var(--muted);">National Development Fund allocation (NT$10B) for the AI Startup Programme. Plus NT$100B+ in government-backed VC for AI, robotics and quantum. Private sector co-investment expected to multiply this.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="position:relative;width:100%;height:320px;" class="reveal">
+    <canvas id="vcChart"></canvas>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="section-label">History & roadmap</div>
+  <h2 class="section-title">From Chips<br>to Robots</h2>
+  <p class="section-intro">The same government playbook that created the world's most valuable semiconductor company is now being replicated in robotics — with larger starting capital, 39 years of institutional know-how, and the world's most important AI company physically anchored in Taipei.</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">1987</div>
+      <h3 class="tl-title">TSMC is born</h3>
+      <p class="tl-text">Taiwan's government invests US$70M and takes a 48.3% stake in TSMC; Philips funds the rest. The foundry-only model — producing chips without competing with clients — proves to be the killer insight that reshapes the global semiconductor industry.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">May 2025</div>
+      <h3 class="tl-title">The "TSMC of Robots" announcement + NVIDIA Constellation reveal</h3>
+      <p class="tl-text">At Computex 2025, Jensen Huang unveils <strong>NVIDIA Constellation</strong> as Taiwan's new HQ. Same week, NSTC Minister Wu Cheng-wen announces the contract-robotics project modelled on TSMC. National Development Fund commits ~US$330M at up to 30% stake, zero management interference. Foxconn and NVIDIA unveil the 10,000-GPU Blackwell Ultra AI Factory in Kaohsiung.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Oct 2025</div>
+      <h3 class="tl-title">Taipei confirms NVIDIA HQ site</h3>
+      <p class="tl-text">Mayor Chiang Wan-an confirms NVIDIA Constellation will be built on 3.89-hectare plots T17 and T18 in Beitou-Shilin Technology Park. Taipei terminates the existing Shin Kong Life Insurance contract to clear the land.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Jan 2026</div>
+      <h3 class="tl-title">CES + the trillion-dollar dinner</h3>
+      <p class="tl-text">At CES 2026, NVIDIA launches Isaac GR00T N1.6 (open VLA model for humanoids) and Cosmos — Jensen calls it "the ChatGPT moment for robotics". That same month, Jensen hosts Taiwan's top suppliers at the "trillion-dollar dinner" in Taipei, signalling deepening commitment ahead of Constellation groundbreaking.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">Feb 11, 2026</div>
+      <h3 class="tl-title">Contract signed</h3>
+      <p class="tl-text">Taipei City and NVIDIA sign the NT$12.2B (US$388M) land-use contract. "Taipei is NVIDIA's home," says Mayor Chiang. NVIDIA commits NT$40B+ in construction on top. Groundbreaking targeted for June 2026, aligned with Jensen's Computex visit.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-year">2026 — H2 onward</div>
+      <h3 class="tl-title">Products hit the market</h3>
+      <p class="tl-text">Techman's TM Xplore I enters scale production H2 2026. HIWIN launches planetary roller screws. Foxconn unveils its industrial humanoid at Hon Hai Tech Day. Computex 2026 features an expanded AI Robotics Zone. If the TSMC-playbook thesis holds, Taiwan becomes the contract manufacturer of intelligent robots — just as it already is for AI chips and servers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTOR VIEW -->
+<div class="investor-section" id="investor">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">Investment thesis</div>
+    <h2 class="section-title" style="margin-bottom:12px;">For the LP</h2>
+    <p class="section-intro">Three lenses for thinking about Taiwan robotics as an investment opportunity.</p>
+    <div class="investor-grid">
+      <div class="investor-card">
+        <div class="investor-card-icon icon-teal">+</div>
+        <h3>Why Taiwan is unique</h3>
+        <p>The only country on Earth with advanced semiconductors + a complete hardware supply chain + world-class manufacturing know-how + deep NVIDIA integration — now sealed physically by Constellation HQ. A robot needs a brain (chip) and a body (mechanics); Taiwan controls both better than anyone. Not a coincidence — 40 years of compounding industrial policy.</p>
+      </div>
+      <div class="investor-card">
+        <div class="investor-card-icon icon-coral">!</div>
+        <h3>Risks to watch</h3>
+        <p>Taiwan is geopolitically the most exposed player in the AI supply chain. China is deploying ~US$7B/year into robotics and moving faster on unit cost. Exporting hardware with advanced chips remains subject to US export restrictions. Unit economics are still being proven — Unitree at US$13.5K makes Taiwan's cost base look expensive. Strait risk is always latent.</p>
+      </div>
+      <div class="investor-card">
+        <div class="investor-card-icon icon-blue">→</div>
+        <h3>Where there's alpha</h3>
+        <p>The software layer — perception, motion AI, digital twin — is still underfunded relative to hardware. Component specialists (actuators, force-torque sensors, dexterous hands, planetary roller screws) have strong defensibility. RaaS (Robot-as-a-Service) platforms are emerging. Early-stage Taiwanese startups riding NVIDIA's Isaac / GR00T stack are the most underexplored angle.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<section class="sources-section" id="sources">
+  <div class="section-label">Sources</div>
+  <h2 class="section-title" style="font-size:36px;">Further reading</h2>
+  <p style="color:var(--muted);font-size:15px;">Every figure in this report is linked to a primary source. Click through to verify.</p>
+
+  <div class="sources-grid">
+    <div class="source-item">
+      <div class="source-num">01</div>
+      <div>
+        <a href="https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world" target="_blank" rel="noopener">NVIDIA and Global Robotics Leaders Take Physical AI to the Real World</a>
+        <span class="source-pub">NVIDIA Newsroom · GTC 2026 · Mar 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">02</div>
+      <div>
+        <a href="https://www.taipeitimes.com/News/taiwan/archives/2026/02/11/2003852161" target="_blank" rel="noopener">Taipei, NVIDIA sign contract to build HQ in Beitou-Shilin park</a>
+        <span class="source-pub">Taipei Times · Feb 11, 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">03</div>
+      <div>
+        <a href="https://focustaiwan.tw/business/202602110014" target="_blank" rel="noopener">Taipei signs NT$12.2 billion NVIDIA deal; groundbreaking set for June</a>
+        <span class="source-pub">Focus Taiwan / CNA · Feb 11, 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">04</div>
+      <div>
+        <a href="https://www.taiwannews.com.tw/news/6300827" target="_blank" rel="noopener">NVIDIA signs land deal for HQ with Taipei worth NT$12.2 billion</a>
+        <span class="source-pub">Taiwan News · Feb 11, 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">05</div>
+      <div>
+        <a href="https://nvidianews.nvidia.com/news/foxconn-ai-factory-tsmc-taiwan-nvidia" target="_blank" rel="noopener">Foxconn Builds AI Factory in Partnership With Taiwan and NVIDIA</a>
+        <span class="source-pub">NVIDIA Newsroom · May 2025</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">06</div>
+      <div>
+        <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Releases-New-Physical-AI-Models-as-Global-Partners-Unveil-Next-Generation-Robots/default.aspx" target="_blank" rel="noopener">NVIDIA Releases New Physical AI Models (CES 2026)</a>
+        <span class="source-pub">NVIDIA Investor Relations · Jan 5, 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">07</div>
+      <div>
+        <a href="https://blogs.nvidia.com/blog/omniverse-digital-twins-taiwan-manufacturers-physical-ai/" target="_blank" rel="noopener">NVIDIA Omniverse Digital Twins Help Taiwan Manufacturers Drive Industrial AI</a>
+        <span class="source-pub">NVIDIA Blog · Sep 2025</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">08</div>
+      <div>
+        <a href="https://www.fortunebusinessinsights.com/humanoid-robots-market-110188" target="_blank" rel="noopener">Humanoid Robot Market Size, Share & Growth Report</a>
+        <span class="source-pub">Fortune Business Insights · 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">09</div>
+      <div>
+        <a href="https://focustaiwan.tw/business/202510290018" target="_blank" rel="noopener">NVIDIA confirms Taipei's Beitou-Shilin Tech Park for Taiwan HQ</a>
+        <span class="source-pub">Focus Taiwan · Oct 29, 2025</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">10</div>
+      <div>
+        <a href="https://www.therobotreport.com/nvidia-collaborates-global-robotics-leaders-make-physical-ai-reality/" target="_blank" rel="noopener">NVIDIA works with global robotics leaders to make physical AI a reality</a>
+        <span class="source-pub">The Robot Report · GTC 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">11</div>
+      <div>
+        <a href="https://focustaiwan.tw/business/202505190009" target="_blank" rel="noopener">Jensen Huang announces Beitou-Shilin as new NVIDIA office site</a>
+        <span class="source-pub">Focus Taiwan · May 19, 2025</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">12</div>
+      <div>
+        <a href="https://www.digitimes.com/reports/ai/2025_robots/" target="_blank" rel="noopener">Humanoid robotics, 2025 Market trends, critical components &amp; strategic shifts</a>
+        <span class="source-pub">DIGITIMES Research</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">13</div>
+      <div>
+        <a href="https://www.taiwannews.com.tw/news/6341862" target="_blank" rel="noopener">Taiwan stock market surpasses UK to rank 7th by total market cap</a>
+        <span class="source-pub">Taiwan News · Apr 16, 2026</span>
+      </div>
+    </div>
+    <div class="source-item">
+      <div class="source-num">14</div>
+      <div>
+        <a href="https://www.twse.com.tw/market_insights/en/detail/8a8216d69bde495d019c033cfb3400a7" target="_blank" rel="noopener">2025 Thrived Amid Challenges, 2026 Poised for Greater Heights</a>
+        <span class="source-pub">Taiwan Stock Exchange (TWSE) · Jan 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>Sources: NSTC Taiwan · NVIDIA Newsroom · Focus Taiwan (CNA) · Taipei Times · Digitimes · Fortune Business Insights · The Robot Report</div>
+  <div class="footer-share">
+    <span style="color:rgba(255,255,255,0.45)">Share →</span>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=" target="_blank" rel="noopener" onclick="this.href='https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href); return true;">LinkedIn</a>
+    <a href="#" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy link', 2000); return false;">Copy link</a>
+  </div>
+</footer>
+
+<script>
+// MARKET CHART — humanoid market sizing, Fortune Business Insights 2026
+new Chart(document.getElementById('mktChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2025','2026','2028','2030','2034'],
+    datasets: [
+      { label: 'Humanoid market ($B)', data: [4.89, 6.24, 18, 39, 165], backgroundColor: '#76b900', borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: true, labels: { color: 'rgba(255,255,255,0.5)', font: { size: 11 }, boxWidth: 10, boxHeight: 10 } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 11 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.07)' }, ticks: { color: 'rgba(255,255,255,0.4)', font: { size: 11 }, callback: v => '$'+v+'B' } }
+    }
+  }
+});
+
+// VC CHART
+new Chart(document.getElementById('vcChart'), {
+  type: 'bar',
+  data: {
+    labels: ['China\n(9M 2025)','NVIDIA HQ\n(Feb 2026)','Mentee\n(M&A)','Figure AI','Apptronik\n(Feb 2026)','Physical\nIntelligence','Taiwan\nNDF'],
+    datasets: [{
+      data: [7000, 388, 900, 1000, 520, 400, 330],
+      backgroundColor: ['#378ADD','#76b900','#7F77DD','#1a4fd6','#1a4fd6','#1a4fd6','#1D9E75'],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' $' + ctx.raw + 'M' } }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(14,14,14,0.06)' }, ticks: { font: { size: 11 }, color: '#6b6560', callback: v => '$'+v+'M' } },
+      y: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#2C2C2A' } }
+    }
+  }
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ANIMATE SHARE BARS
+setTimeout(() => {
+  document.querySelectorAll('.share-bar').forEach(bar => {
+    bar.style.width = bar.dataset.w + '%';
+  });
+}, 800);
+</script>
+</body>
+</html>
